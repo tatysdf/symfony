@@ -34,13 +34,13 @@ class RegisterUserType extends AbstractType
                     'placeholder' => 'Enter your email'
                 ]
             ])
-   
+
             ->add('plainPassword', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'first_options'  => ['label' => 'mot de passe', 'hash_property_path' => 'password'],
                 'second_options' => ['label' => 'confirmer mot de passe'],
                 'mapped' => false,
-                'constraints' => [new Assert\Length(min: 8) ],
+                'constraints' => [new Assert\Length(min: 8)],
             ])
             ->add('send', SubmitType::class)
 
